@@ -1,31 +1,37 @@
 {
   "name": "brunovitte.github.io",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "npx serve out",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "models": "npm run models:avatar && npm run models:macuahuitl",
+    "models:avatar": "/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/build_avatar.py",
+    "models:macuahuitl": "/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/build_macuahuitl.py"
   },
   "dependencies": {
-    "@types/node": "20.6.3",
-    "@types/react": "18.2.22",
-    "@types/react-dom": "18.2.7",
-    "autoprefixer": "10.4.16",
-    "eslint": "8.50.0",
-    "eslint-config-next": "13.5.2",
-    "next": "13.5.2",
-    "postcss": "8.4.31",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-particles": "^2.12.2",
-    "tailwindcss": "3.3.3",
-    "tsparticles-engine": "^2.12.0",
-    "tsparticles-preset-links": "^2.12.0",
-    "typescript": "5.2.2"
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "prettier": "3.0.3"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0"
   }
 }

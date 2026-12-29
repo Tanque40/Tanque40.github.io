@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Bruno Vitte
 
-## Getting Started
+Sitio personal y portafolio hecho con Next.js, React Three Fiber y Tailwind CSS.
 
-First, run the development server:
+Cada proyecto es un card. En escritorio, mi avatar espera con un macuahuitl apoyado en el piso; al pasar el cursor se lo lleva al hombro y al hacer clic rompe el card y se abre la página del proyecto. En móvil el golpe lo da el macuahuitl solo. Con «reducir movimiento» activado, los cards abren su página sin animación.
+
+- `src/data/projects.ts`: contenido de los cards y de las páginas de proyecto.
+- `src/lib/rig.ts`: esqueleto y posturas del avatar (reposo, hombro, salto, impacto y remate).
+- `src/components/Scene.tsx`: escena 3D y tiempos del golpe.
+- `src/lib/shatter.ts`: fragmentos del card y transición de color.
+
+## Desarrollo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run build` genera el sitio estático en `out/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Publicación
 
-## Learn More
+Cada push a `main` revisa tipos y estilo, compila y publica en GitHub Pages (`.github/workflows/publicar.yml`). Si algo falla, el sitio publicado no cambia. En los pull requests solo se comprueba que compile.
 
-To learn more about Next.js, take a look at the following resources:
+## Modelos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Los modelos se generan con scripts de Blender (`blender/build_avatar.py` y `blender/build_macuahuitl.py`), que escriben el `.blend` editable en `blender/` y el `.glb` que carga la página en `public/models/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```bash
+npm run models
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Los scripts sobrescriben los `.blend`: si editas uno a mano, guárdalo con otro nombre.

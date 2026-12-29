@@ -1,24 +1,23 @@
 import './globals.css'
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Archivo } from 'next/font/google'
 
-const inter = Inter({ subsets: ['latin'] })
+const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', axes: ['wdth'] })
 
 export const metadata: Metadata = {
-  title: 'Bruno Vitte',
-  description: 'Portfolio page',
+	title: 'Bruno Vitte',
+	description:
+		'Bruno Vitte, ingeniero en computación y fullstack developer. Videojuegos, gráficos por computadora y otros proyectos.',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en">
-      <body className={inter.className}>
-        {children}
-      </body>
-    </html>
-  )
+export const viewport: Viewport = {
+	themeColor: '#8f2428',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+	return (
+		<html lang="es" data-scroll-behavior="smooth" className={archivo.variable}>
+			<body className="font-sans antialiased">{children}</body>
+		</html>
+	)
 }
