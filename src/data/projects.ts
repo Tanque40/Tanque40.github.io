@@ -1,5 +1,5 @@
 /** `undefined` = terminado para lo que se propuso. */
-export type Status = 'Incompleto' | 'En desarrollo'
+export type Status = 'En desarrollo'
 
 export type Shot = { src: string; width: number; height: number; alt: string }
 
@@ -12,7 +12,7 @@ export type Project = {
 	name: string
 	year: string
 	tech: string[]
-	/** Una frase para el card. */
+	/** Una frase para abrir su página. */
 	summary: string
 	/** Párrafos de la página del proyecto. */
 	body: string[]
@@ -20,20 +20,17 @@ export type Project = {
 	features: string[]
 	links: { label: string; href: string }[]
 	status?: Status
-	/** La primera imagen es la del card. */
+	/** La primera imagen es la portada de su página. */
 	images?: Shot[]
-	/** Altura (0 a 100) que se conserva al recortar la imagen en el card. */
-	crop?: number
-	/** Ocupa todo el ancho de su sección. */
-	featured?: boolean
 }
 
 export const GITHUB = 'https://github.com/Tanque40'
 
-export const SECTIONS: { id: Section; title: string; nav: string }[] = [
-	{ id: 'videojuegos', title: 'Videojuegos', nav: 'Videojuegos' },
-	{ id: 'graficos', title: 'Gráficos por computadora', nav: 'Gráficos' },
-	{ id: 'proyectos', title: 'Más proyectos', nav: 'Más proyectos' },
+export const SOCIAL = [
+	{ label: 'GitHub', href: GITHUB },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/bruno-vitte-61277b157/' },
+	{ label: 'Instagram', href: 'https://www.instagram.com/brunovitte2' },
+	{ label: 'X', href: 'https://x.com/VitteBruno' },
 ]
 
 const code = (repo: string) => ({ label: 'Ver el código en GitHub', href: `${GITHUB}/${repo}` })
@@ -43,7 +40,6 @@ export const projects: Project[] = [
 	{
 		slug: 'la-capillita',
 		section: 'videojuegos',
-		featured: true,
 		name: 'La Capillita',
 		year: '2026',
 		tech: ['Godot', 'GDScript', 'Blender'],
@@ -95,7 +91,6 @@ export const projects: Project[] = [
 		],
 		features: ['Tres vidas en lugar de una', 'Dash para escapar', 'Marcador por tiempo, música y sonido de derrota'],
 		links: [code('dodge-the-creeps-')],
-		crop: 72,
 		images: [
 			{
 				src: '/proyectos/dodge.png',
@@ -136,7 +131,6 @@ export const projects: Project[] = [
 	{
 		slug: 'lore-engine',
 		section: 'graficos',
-		featured: true,
 		name: 'Lore Engine',
 		year: '2025 a hoy',
 		tech: ['C++23', 'Metal', 'OpenGL 4.6'],
@@ -165,7 +159,6 @@ export const projects: Project[] = [
 	{
 		slug: 'penrose',
 		section: 'graficos',
-		featured: true,
 		name: 'Teselado de Penrose',
 		year: '2022',
 		tech: ['C++', 'OpenGL'],
@@ -294,11 +287,10 @@ export const projects: Project[] = [
 		name: 'TurboMessage',
 		year: '2024',
 		tech: ['Python', 'gRPC'],
-		status: 'Incompleto',
 		summary: 'Mensajería tipo correo con cliente de escritorio, para Sistemas Distribuidos.',
 		body: [
 			'Un proyecto de la clase de Sistemas Distribuidos: usuarios que se mandan mensajes al estilo del correo, con un servidor y un cliente que se comunican por gRPC.',
-			'Quedaron definidos el contrato del servicio, el modelo de datos y el inicio del cliente. Falta completar el servidor.',
+			'El contrato del servicio está en Protocol Buffers, los datos viven en una base propia y el cliente es una aplicación de escritorio.',
 		],
 		features: ['Contrato del servicio en Protocol Buffers', 'Cliente de escritorio con Dear PyGui'],
 		links: [code('proyecto_omega_sistemas_distribuidos')],
@@ -309,11 +301,10 @@ export const projects: Project[] = [
 		name: 'Coffee Shop ITAM',
 		year: '2022',
 		tech: ['Ruby on Rails', 'React Native'],
-		status: 'Incompleto',
 		summary: 'El menú de una cafetería universitaria, administrado desde la web.',
 		body: [
 			'Un proyecto de clase para la cafetería del ITAM: una aplicación web donde se administran los alimentos y sus categorías.',
-			'También tiene una API para consultar el menú y crear pedidos, y el inicio de una app móvil en React Native que quedó sin terminar.',
+			'También tiene una API para consultar el menú y crear pedidos, y una app móvil en React Native.',
 		],
 		features: [
 			'Alta, edición y baja de alimentos y categorías',
@@ -321,24 +312,6 @@ export const projects: Project[] = [
 			'API versionada para la app móvil',
 		],
 		links: [code('coffe-shop-itam')],
-	},
-	{
-		slug: 'brazo-robotico',
-		section: 'proyectos',
-		name: 'Brazo robótico',
-		year: '2022',
-		tech: ['VHDL', 'FPGA'],
-		summary: 'Cuatro servomotores coordinados por una máquina de estados en una FPGA.',
-		body: [
-			'Un proyecto en equipo de tres para la clase de Circuitos Lógicos: controlar un brazo robótico sin procesador, solo con lógica digital.',
-			'Una máquina de estados recorre la secuencia de movimientos y genera la señal PWM de cada servomotor. Con los interruptores se elige cuántas veces se repite.',
-		],
-		features: [
-			'Cuatro señales PWM independientes',
-			'Botones de inicio y paro',
-			'Contador en un display de siete segmentos',
-		],
-		links: [code('brazo_robotico')],
 	},
 ]
 

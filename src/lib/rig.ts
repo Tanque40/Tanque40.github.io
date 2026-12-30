@@ -212,6 +212,17 @@ export function samplePose(at: number): Pose {
 	return pose as unknown as Pose
 }
 
+/** Mezcla directa entre dos posturas, sin pasar por el recorrido del golpe. */
+export function mixPose(a: Pose, b: Pose, t: number): Pose {
+	const mix = (x: number, y: number) => x + (y - x) * t
+	return Object.fromEntries(
+		NAMES.map((name) => {
+			const [x, y] = [a[name], b[name]]
+			return [name, Array.isArray(x) ? x.map((v, i) => mix(v, (y as V3)[i])) : mix(x, y as number)]
+		}),
+	) as unknown as Pose
+}
+
 // ------------------------------------------------------------------ esqueleto
 const vec = (a: V3) => new Vector3(...a)
 

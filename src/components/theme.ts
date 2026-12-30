@@ -1,6 +1,8 @@
 import type { Section } from '@/data/projects'
 
-/** Fondo de cada sección y de las páginas de sus proyectos. */
+/** Fondo de la portada y de las páginas de cada sección. */
+export const WATER = 'var(--color-lago)'
+
 export const PAGE_COLOR: Record<Section, string> = {
 	videojuegos: 'var(--color-obsidiana)',
 	graficos: 'var(--color-jade)',

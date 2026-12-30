@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { Badge } from '@/components/Badge'
 import { Footer } from '@/components/Footer'
 import { link, SURFACE } from '@/components/theme'
-import { bySection, projects, SECTIONS } from '@/data/projects'
+import { bySection, projects } from '@/data/projects'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -27,22 +27,21 @@ export default async function ProjectPage({ params }: Props) {
 	const [cover, ...more] = project.images ?? []
 	const siblings = bySection(project.section)
 	const next = siblings[(siblings.indexOf(project) + 1) % siblings.length]
-	const section = SECTIONS.find(({ id }) => id === project.section)!
 	// Las capturas verticales no deben ocupar todo el ancho.
 	const portrait = cover && cover.height > cover.width
 
 	return (
 		<>
-			<main className={`min-h-svh px-5 pb-24 sm:px-10 ${SURFACE[project.section]}`}>
+			<main className={`min-h-svh px-5 pb-24 sm:px-10 lg:px-14 ${SURFACE[project.section]}`}>
 				<div className="mx-auto max-w-5xl">
 					<nav aria-label="Regreso" className="pt-5 lg:pt-8">
-						<Link href={`/#${project.section}`} className={`${link} inline-block py-2 font-semibold`}>
-							Volver a {section.title.toLowerCase()}
+						<Link href="/" className={`${link} inline-block py-2 font-semibold`}>
+							Volver al mapa
 						</Link>
 					</nav>
 
 					<header className="pt-12 sm:pt-16">
-						<h1 className="text-[clamp(2.5rem,8vw,6.5rem)] leading-[0.95] font-extrabold tracking-tight text-balance [font-stretch:120%]">
+						<h1 className="text-[clamp(2.5rem,8vw,6.5rem)] lg:text-[clamp(3rem,5.8vw,6.5rem)] leading-[0.95] font-extrabold tracking-tight text-balance [font-stretch:120%]">
 							{project.name}
 						</h1>
 						<p className="mt-6 max-w-[42ch] text-xl leading-snug sm:text-2xl">{project.summary}</p>

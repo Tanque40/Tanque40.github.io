@@ -2,12 +2,13 @@
 
 Sitio personal y portafolio hecho con Next.js, React Three Fiber y Tailwind CSS.
 
-Cada proyecto es un card. En escritorio, mi avatar espera con un macuahuitl apoyado en el piso; al pasar el cursor se lo lleva al hombro y al hacer clic rompe el card y se abre la página del proyecto. En móvil el golpe lo da el macuahuitl solo. Con «reducir movimiento» activado, los cards abren su página sin animación.
+La portada es un mapa cenital: un lago con islas unidas por calzadas, una por proyecto. Al elegir una, mi avatar corre hasta su casilla, la golpea con el macuahuitl y se abre la página del proyecto. Ahí espera a un lado y golpea donde hagas clic; en móvil solo aparece para dar el golpe. Con «reducir movimiento» activado, los enlaces abren sin animación.
 
-- `src/data/projects.ts`: contenido de los cards y de las páginas de proyecto.
-- `src/lib/rig.ts`: esqueleto y posturas del avatar (reposo, hombro, salto, impacto y remate).
-- `src/components/Scene.tsx`: escena 3D y tiempos del golpe.
-- `src/lib/shatter.ts`: fragmentos del card y transición de color.
+- `src/data/projects.ts`: contenido de las páginas de proyecto.
+- `src/components/mapa/layouts.ts`: lugar y tamaño de cada isla, calzadas y cámara. Un proyecto nuevo necesita aquí su isla en los dos mapas (ancho y alto).
+- `src/components/mapa/Props.tsx`: el objeto 3D de cada proyecto.
+- `src/components/Striker.tsx` y `StrikerScene.tsx`: el avatar que golpea los clics.
+- `src/lib/rig.ts`: esqueleto y posturas del avatar.
 
 ## Desarrollo
 

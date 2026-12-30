@@ -8,6 +8,7 @@
 	--color-jade: #0d5c58;
 	--color-obsidiana: #15161c;
 	--color-ocre: #e9b44c;
+	--color-lago: #1f4b52;
 	--font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -22,7 +23,7 @@ body {
 	color: var(--color-hueso);
 }
 
-/* Panel fijo del avatar; se funde con la portada por su orilla derecha. */
+/* Panel fijo donde espera el avatar en las páginas de proyecto. */
 .escenario {
 	background: radial-gradient(
 		farthest-side at 46% 44%,
@@ -30,10 +31,4 @@ body {
 		var(--color-grana) 42%,
 		var(--color-grana-honda) 100%
 	);
-}
-
-@media (width < 64rem) {
-	body {
-		background: linear-gradient(var(--color-grana-honda), var(--color-grana) 70svh);
-	}
 }
