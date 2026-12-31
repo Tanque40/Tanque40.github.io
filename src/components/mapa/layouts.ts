@@ -196,11 +196,13 @@ export function fit(layout: Layout, vw: number, vh: number): View {
 	const k = layout.scroll ? Math.min(vw, 760) / layout.width : Math.min(vw / layout.width, vh / ground)
 	// El espacio que sobra va arriba, junto al texto.
 	const spare = layout.scroll ? 0 : vh - ground * k
+	// En tabletas el avatar crece con el mapa: más aire para que no tape el texto.
+	const header = layout.header + (layout.scroll ? 16 + Math.max(0, k - 38) * 1.6 : 0)
 	return {
 		k,
 		ox: vw / 2,
-		oy: layout.header + spare - layout.top * S * k,
-		height: layout.scroll ? layout.header + ground * k : vh,
+		oy: header + spare - layout.top * S * k,
+		height: layout.scroll ? header + ground * k : vh,
 	}
 }
 

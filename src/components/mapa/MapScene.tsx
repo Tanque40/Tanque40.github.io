@@ -1,8 +1,8 @@
 'use client'
 
 import { Environment, Lightformer } from '@react-three/drei'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { Suspense, useMemo, useRef } from 'react'
 import {
 	type DirectionalLight,
 	type Group,
@@ -19,21 +19,15 @@ import { Walker } from './Walker'
 
 export type Blow = { spot: Spot; at: number } | null
 
-/** La página hace scroll; la cámara solo sigue la parte visible. */
+/** La cámara abarca el mapa completo; el desplazamiento es del navegador. */
 function Rail({ view, blow }: { view: View; blow: Blow }) {
-	const invalidate = useThree((s) => s.invalidate)
-	useEffect(() => {
-		const wake = () => invalidate()
-		window.addEventListener('scroll', wake, { passive: true })
-		return () => window.removeEventListener('scroll', wake)
-	}, [invalidate])
 	useFrame(({ camera, size, clock }) => {
 		const cam = camera as OrthographicCamera
 		const age = blow ? (performance.now() - blow.at) / 1000 : 9
 		const shake = Math.max(0, 1 - age / 0.4) ** 2 * 0.32
 		const t = clock.elapsedTime * 75
 		const x = (size.width / 2 - view.ox) / view.k + Math.sin(t) * shake
-		const z = (size.height / 2 + window.scrollY - view.oy) / view.k / S + Math.cos(t * 1.3) * shake
+		const z = (size.height / 2 - view.oy) / view.k / S + Math.cos(t * 1.3) * shake
 		cam.position.set(x, S * 60, z + C * 60)
 		cam.rotation.set(-Math.asin(S), 0, 0)
 		if (cam.zoom !== view.k) {
@@ -134,6 +128,10 @@ function Chips({ blow }: { blow: Blow }) {
 	)
 }
 
+/** En tabletas el mapa alto suma demasiados pixeles: se limita a unos seis millones. */
+const sharpness = (layout: Layout, view: View) =>
+	layout.scroll ? MathUtils.clamp(Math.sqrt(6e6 / (view.ox * 2 * view.height)), 1, 2) : 2
+
 export default function MapScene({
 	layout,
 	view,
@@ -163,7 +161,8 @@ export default function MapScene({
 			orthographic
 			frameloop={still ? 'demand' : 'always'}
 			shadows="percentage"
-			dpr={[1, 2]}
+			dpr={[1, sharpness(layout, view)]}
+			resize={{ scroll: false }}
 			camera={{ position: [0, 40, 40], near: 1, far: 160, zoom: view.k }}
 			gl={{ toneMapping: NeutralToneMapping }}
 			style={{ pointerEvents: 'none' }}

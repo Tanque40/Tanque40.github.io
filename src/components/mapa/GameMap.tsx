@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Logo } from '@/components/Logo'
 import { link, PAGE_COLOR } from '@/components/theme'
 import { projects, SOCIAL } from '@/data/projects'
 import { wipe } from '@/lib/effects'
@@ -110,20 +111,21 @@ export default function GameMap() {
 
 	return (
 		<main className="relative overflow-x-clip bg-lago" style={{ height: view ? view.height : '100svh' }}>
-			<div className="fixed inset-0">
+			{/* Cubre todo el mapa y no solo la pantalla: así el navegador lo desplaza junto con los letreros. */}
+			<div className="absolute inset-0">
 				{view && layout && start && hasWebGL() && (
 					<MapScene {...{ layout, view, start, hover, trip, blow, onReady, onHit, onMove }} still={prefersStill()} />
 				)}
 			</div>
 
-			<header className="pointer-events-none absolute top-0 left-0 z-20 max-w-md p-5 lg:p-10">
-				<h1 className="text-[2.5rem] leading-[0.92] font-extrabold tracking-tight [font-stretch:125%] lg:text-6xl">
-					Bruno Vitte
+			<header className="pointer-events-none absolute top-0 left-0 z-20 max-w-md p-5 lg:landscape:p-10">
+				<h1 className="mt-2 text-[min(2.25rem,9vw)] leading-[0.92] font-extrabold tracking-tight [font-stretch:125%] lg:landscape:text-6xl">
+					<Logo />
 				</h1>
-				<p className="mt-3 max-w-[38ch] text-[0.9375rem] leading-snug lg:mt-5 lg:text-lg">
+				<p className="mt-5 max-w-[38ch] text-[0.9375rem] leading-snug lg:landscape:mt-7 lg:landscape:text-lg">
 					Soy ingeniero en computación y he trabajado como fullstack developer. Mi pasión son los videojuegos.
 				</p>
-				<p className="mt-1 flex gap-5 text-[0.9375rem] font-semibold *:pointer-events-auto lg:mt-2">
+				<p className="mt-1 flex gap-5 text-[0.9375rem] font-semibold *:pointer-events-auto lg:landscape:mt-2">
 					{SOCIAL.map(({ label, href }) => (
 						<a key={href} href={href} className={`${link} py-2`}>
 							{label}
