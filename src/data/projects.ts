@@ -126,6 +126,33 @@ export const projects: Project[] = [
 			},
 		],
 	},
+	{
+		slug: 'terminal-snake',
+		section: 'videojuegos',
+		name: 'Terminal Snake',
+		year: '2026',
+		tech: ['C++23', 'CMake'],
+		summary: 'Snake para la terminal, sin una sola dependencia externa.',
+		body: [
+			'Un Snake completo que vive en la terminal, dibujado con caracteres Unicode y los colores de tu propio tema. Elige dificultad y tablero en el menú; con cada bocado la serpiente avanza un poco más rápido.',
+			'La lógica no sabe nada de la terminal, del reloj ni del azar, así que se prueba sin pantalla. Escribí primero las pruebas: 67 en total. Corre en macOS y Linux.',
+		],
+		features: [
+			'Tres dificultades, con obstáculos en las dos más altas',
+			'Tres tamaños de tablero, de 20×15 a 40×25 casillas',
+			'Récord guardado por cada dificultad y tablero',
+			'Pausa, reinicio y modo sin colores',
+		],
+		links: [code('terminal-snake')],
+		images: [
+			{
+				src: '/proyectos/terminal-snake.png',
+				width: 1600,
+				height: 1209,
+				alt: 'Partida de Terminal Snake: la serpiente verde avanza hacia la comida entre obstáculos',
+			},
+		],
+	},
 
 	// --------------------------------------------------------------- gráficos
 	{

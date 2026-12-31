@@ -321,6 +321,44 @@ function Snake() {
 	)
 }
 
+/** Terminal antigua: la serpiente recorre la pantalla como en el juego. */
+function TerminalSnake() {
+	const snake = useRef<Group>(null)
+	const lap = useMemo(() => {
+		const side = (n: number, at: (i: number) => [number, number]) => Array.from({ length: n }, (_, i) => at(i))
+		return [
+			...side(6, (i) => [i, 0]),
+			...side(3, (i) => [6, i]),
+			...side(6, (i) => [6 - i, 3]),
+			...side(3, (i) => [0, 3 - i]),
+		]
+	}, [])
+	useFrame(({ clock }) => {
+		const step = Math.floor(clock.elapsedTime * 5)
+		snake.current?.children.forEach((part, i) => {
+			const [x, y] = lap[(step + i) % lap.length]
+			part.position.set((x - 3) * 0.19, (1.5 - y) * 0.19, 0)
+		})
+	})
+	return (
+		<group>
+			<Box s={[1.5, 0.16, 0.9]} p={[0, 0.08, -0.2]} c="#a8977a" />
+			<group position={[0, 0.86, -0.2]} rotation-x={-0.3}>
+				<Box s={[1.9, 1.35, 0.7]} c="#d8c7a3" />
+				<Box s={[1.62, 1.06, 0.06]} p={[0, 0.03, 0.35]} c={NEGRO} />
+				<group ref={snake} position={[0, 0.03, 0.41]}>
+					{Array.from({ length: 8 }, (_, i) => (
+						<Box key={i} s={[0.17, 0.17, 0.06]} c={i === 7 ? '#b6f0cf' : '#4fae62'} glow={0.5} />
+					))}
+				</group>
+				<Box s={[0.16, 0.16, 0.06]} r={[0, 0, Math.PI / 4]} p={[0.1, 0.03, 0.41]} c="#ff5a4a" glow={0.5} />
+			</group>
+			<Box s={[1.6, 0.12, 0.5]} p={[0, 0.08, 0.62]} r={[0.1, 0, 0]} c="#d8c7a3" />
+			<Box s={[1.4, 0.06, 0.34]} p={[0, 0.15, 0.61]} r={[0.1, 0, 0]} c="#6b5f4c" />
+		</group>
+	)
+}
+
 function Dodge() {
 	const body = useRef<Group>(null)
 	useFrame(({ clock }) => {
@@ -476,6 +514,7 @@ export const PROPS: Record<string, () => React.ReactNode> = {
 	'lore-engine': Lore,
 	'dodge-the-creeps': Dodge,
 	snake: Snake,
+	'terminal-snake': TerminalSnake,
 	penrose: Penrose,
 	'cuadro-abstracto': Cuadro,
 	'plantilla-opengl-avanzada': Teapot,
